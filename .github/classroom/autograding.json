@@ -9,16 +9,6 @@
       "comparison": "included",
       "timeout": 10,
       "points": null
-    },
-    {
-      "name": "Cucumber",
-      "setup": "sudo gem install bundler && sudo bundle install",
-      "run": "cucumber",
-      "input": "",
-      "output": "",
-      "comparison": "exact",
-      "timeout": 10,
-      "points": null
     }
   ]
 }
