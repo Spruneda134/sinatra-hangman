@@ -12,7 +12,7 @@
     },
     {
       "name": "Cucumber",
-      "setup": "sudo gem install bundler && sudo bundle install",
+      "setup": "sudo rvm install 2.6.0 && sudo rvm --default use 2.6.0 && sudo gem install bundler && sudo bundle install",
       "run": "sudo cucumber",
       "input": "",
       "output": "",
