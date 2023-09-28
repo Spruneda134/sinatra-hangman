@@ -12,8 +12,8 @@
     },
     {
       "name": "Cucumber",
-      "setup": "sudo rvm install 2.6.0 && sudo rvm --default use 2.6.0 && sudo gem install bundler && sudo bundle install",
-      "run": "sudo cucumber",
+      "setup": "sudo gem install bundler && sudo bundle install",
+      "run": "cucumber",
       "input": "",
       "output": "",
       "comparison": "exact",
