@@ -1,6 +1,7 @@
 require 'sinatra/base'
 require 'sinatra/flash'
 require './lib/hangperson_game.rb'
+# Patricio Leal Amado Zuniga
 
 class HangpersonApp < Sinatra::Base
 
@@ -39,9 +40,30 @@ class HangpersonApp < Sinatra::Base
   # If a guess is invalid, set flash[:message] to "Invalid guess."
   post '/guess' do
     letter = params[:guess].to_s[0]
-    ### YOUR CODE HERE ###
-    redirect '/show'
+  
+    # Check if the letter is a valid guess (a single letter)
+    unless letter =~ /^[A-Za-z]$/
+      flash[:message] = "Invalid guess. Please guess a single letter."
+      redirect '/show'
+    end
+  
+    # Process the guess using the HangpersonGame instance
+    if @game.guess(letter)
+
+      if @game.check_win_or_lose == :win
+        redirect '/win'
+      elsif @game.check_win_or_lose == :lose
+        redirect '/lose'
+      else
+        redirect '/show'
+      end
+    else
+
+      flash[:message] = "You have already used that letter."
+      redirect '/show'
+    end
   end
+  
   
   # Everytime a guess is made, we should eventually end up at this route.
   # Use existing methods in HangpersonGame to check if player has
@@ -54,13 +76,20 @@ class HangpersonApp < Sinatra::Base
   end
   
   get '/win' do
-    ### YOUR CODE HERE ###
-    erb :win # You may change/remove this line
+    if @game.check_win_or_lose == :win
+      erb :win
+    else
+      redirect '/show'
+    end
   end
   
   get '/lose' do
-    ### YOUR CODE HERE ###
-    erb :lose # You may change/remove this line
+    if @game.check_win_or_lose == :lose
+      erb :lose
+    else
+      redirect '/show'
+    end
   end
+  
   
 end
