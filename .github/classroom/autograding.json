@@ -2,23 +2,23 @@
   "tests": [
     {
       "name": "Test app",
-      "setup": " gem install bundler && bundle install",
-      "run": "rspec",
+      "setup": " sudo gem install bundler && sudo bundle install",
+      "run": "sudo rspec",
       "input": "",
       "output": "",
       "comparison": "included",
       "timeout": 10,
-      "points": 40
+      "points": null
     },
     {
       "name": "Cucumber tests",
-      "setup": "gem install bundler && bundle install",
-      "run": "cucumber",
+      "setup": "sudo gem install bundler && sudo bundle install",
+      "run": "sudo cucumber",
       "input": "",
       "output": "",
       "comparison": "exact",
       "timeout": 10,
-      "points": 40
+      "points": null
     }
   ]
 }
