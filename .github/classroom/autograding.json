@@ -13,12 +13,12 @@
     {
       "name": "Cucumber tests",
       "setup": "sudo gem install bundler && sudo bundle install",
-      "run": "sudo bundle exec cucumber",
+      "run": "cucumber",
       "input": "",
       "output": "",
       "comparison": "exact",
       "timeout": 10,
-      "points": 40
+      "points": null
     }
   ]
 }
